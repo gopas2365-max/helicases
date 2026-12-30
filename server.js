@@ -553,6 +553,9 @@ var DEFAULT_DAILY = {
 };
 var MAX_SOURCE_ITEMS = 10;
 var MAX_HISTORY_PER_PLAYER = 80;
+var PLAYER_COOKIE_NAME = "helicases_player_session";
+var SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
+var SESSION_TTL_MS = SESSION_TTL_SECONDS * 1e3;
 var failedAttempts = /* @__PURE__ */ new Map();
 function checkRateLimit(ip) {
   const now = Date.now();
@@ -626,13 +629,16 @@ function loadDb() {
     return createEmptyDb();
   }
 }
+function pruneExpiredSessions(sessions) {
+  const cutoff = Date.now() - SESSION_TTL_MS;
+  const active = sessions.filter((s) => s.createdAt >= cutoff);
+  return active.length > 500 ? active.slice(-500) : active;
+}
 function saveDb(db2) {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
-  if (db2.sessions.length > 500) {
-    db2.sessions = db2.sessions.slice(-500);
-  }
+  db2.sessions = pruneExpiredSessions(db2.sessions);
   const tmpPath = path.resolve(DATA_DIR, `helicases-db.json.${process.pid}.tmp`);
   fs.writeFileSync(tmpPath, JSON.stringify(db2, null, 2), "utf-8");
   fs.renameSync(tmpPath, DB_PATH);
@@ -647,6 +653,57 @@ function getBearerToken(req) {
   if (!header || !header.startsWith("Bearer ")) return null;
   const token = header.slice(7).trim();
   return token.length > 10 ? token : null;
+}
+function getCookieValue(req, name) {
+  const header = req.headers.cookie;
+  if (!header) return null;
+  const parts = header.split(";");
+  for (const part of parts) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    if (key !== name) continue;
+    try {
+      const val = decodeURIComponent(part.slice(idx + 1).trim());
+      return val.length > 10 ? val : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+function setPlayerSessionCookie(res, token) {
+  res.append(
+    "Set-Cookie",
+    `${PLAYER_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; Max-Age=${SESSION_TTL_SECONDS}; HttpOnly; Secure; SameSite=None; Partitioned`
+  );
+}
+function clearPlayerSessionCookie(res) {
+  res.append(
+    "Set-Cookie",
+    `${PLAYER_COOKIE_NAME}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned`
+  );
+}
+function extractPlayerToken(req) {
+  const bearer = getBearerToken(req);
+  if (bearer) return { token: bearer, source: "bearer" };
+  const cookie = getCookieValue(req, PLAYER_COOKIE_NAME);
+  if (cookie) return { token: cookie, source: "cookie" };
+  return null;
+}
+function verifyCookieCsrf(req) {
+  if (req.headers["x-requested-with"] === "XMLHttpRequest") {
+    return true;
+  }
+  const origin = req.headers.origin;
+  if (!origin || typeof origin !== "string") return false;
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const expectedHost = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase();
+    return Boolean(expectedHost) && originHost === expectedHost;
+  } catch {
+    return false;
+  }
 }
 function issueSession(role, playerId) {
   const rawToken = crypto.randomBytes(32).toString("hex");
@@ -667,11 +724,16 @@ function revokeSession(token) {
     saveDb(db);
   }
 }
-function getSession(req) {
-  const token = getBearerToken(req);
+function getSessionByToken(token) {
   if (!token) return null;
   const h = hashToken(token);
-  return db.sessions.find((s) => s.tokenHash === h) ?? null;
+  const cutoff = Date.now() - SESSION_TTL_MS;
+  const found = db.sessions.find((s) => s.tokenHash === h);
+  if (!found || found.createdAt < cutoff) return null;
+  return found;
+}
+function getSession(req) {
+  return getSessionByToken(getBearerToken(req));
 }
 function isAdminConfigured() {
   const envPin = (process.env.ADMIN_PIN || "").trim();
@@ -690,8 +752,18 @@ function verifyAdminPin(inputPin) {
 function getClientIp(req) {
   return String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown").split(",")[0].trim();
 }
+var MUTATING_METHODS = /* @__PURE__ */ new Set(["POST", "PUT", "PATCH", "DELETE"]);
 function requirePlayer(req, res, next) {
-  const session = getSession(req);
+  const extracted = extractPlayerToken(req);
+  if (!extracted) {
+    res.status(401).json({ error: "\u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F \u0432\u0445\u043E\u0434 \u0432 \u0430\u043A\u043A\u0430\u0443\u043D\u0442 \u0438\u0433\u0440\u043E\u043A\u0430" });
+    return;
+  }
+  if (extracted.source === "cookie" && MUTATING_METHODS.has(req.method) && !verifyCookieCsrf(req)) {
+    res.status(403).json({ error: "\u041E\u0442\u043A\u043B\u043E\u043D\u0435\u043D\u043E \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u043E\u0439 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0441\u0442\u0438 \u0437\u0430\u043F\u0440\u043E\u0441\u0430" });
+    return;
+  }
+  const session = getSessionByToken(extracted.token);
   if (!session || session.role !== "player" || !session.playerId) {
     res.status(401).json({ error: "\u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F \u0432\u0445\u043E\u0434 \u0432 \u0430\u043A\u043A\u0430\u0443\u043D\u0442 \u0438\u0433\u0440\u043E\u043A\u0430" });
     return;
@@ -791,6 +863,7 @@ async function startServer() {
     };
     db.players.push(created);
     const token = issueSession("player", created.id);
+    setPlayerSessionCookie(res, token);
     clearFailedAttempts(ip);
     res.status(201).json({
       token,
@@ -818,6 +891,7 @@ async function startServer() {
     }
     clearFailedAttempts(ip);
     const token = issueSession("player", player.id);
+    setPlayerSessionCookie(res, token);
     const myRequests = db.requests.filter((r) => r.playerId === player.id);
     res.json({
       token,
@@ -825,9 +899,41 @@ async function startServer() {
       requests: myRequests
     });
   });
+  app.get("/api/auth/session", (req, res) => {
+    const extracted = extractPlayerToken(req);
+    if (!extracted) {
+      res.json({ player: null, requests: [] });
+      return;
+    }
+    const session = getSessionByToken(extracted.token);
+    if (!session || session.role !== "player" || !session.playerId) {
+      clearPlayerSessionCookie(res);
+      res.json({ player: null, requests: [] });
+      return;
+    }
+    const player = db.players.find((p) => p.id === session.playerId);
+    if (!player) {
+      revokeSession(extracted.token);
+      clearPlayerSessionCookie(res);
+      res.json({ player: null, requests: [] });
+      return;
+    }
+    const myRequests = db.requests.filter((r) => r.playerId === player.id);
+    res.json({
+      player: sanitizePlayer(player),
+      requests: myRequests
+    });
+  });
   app.post("/api/auth/logout", (req, res) => {
-    const token = getBearerToken(req);
-    if (token) revokeSession(token);
+    const extracted = extractPlayerToken(req);
+    if (extracted) {
+      if (extracted.source === "cookie" && !verifyCookieCsrf(req)) {
+        res.status(403).json({ error: "\u041E\u0442\u043A\u043B\u043E\u043D\u0435\u043D\u043E \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u043E\u0439 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0441\u0442\u0438 \u0437\u0430\u043F\u0440\u043E\u0441\u0430" });
+        return;
+      }
+      revokeSession(extracted.token);
+    }
+    clearPlayerSessionCookie(res);
     res.json({ ok: true });
   });
   app.get("/api/me", requirePlayer, (req, res) => {
@@ -1272,6 +1378,7 @@ async function startServer() {
       return;
     }
     const playerToken = issueSession("player", target.id);
+    setPlayerSessionCookie(res, playerToken);
     res.json({
       token: playerToken,
       player: sanitizePlayer(target),
