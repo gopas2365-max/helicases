@@ -1,6 +1,6 @@
-import { C as RotateCcw, E as __toESM, T as require_react, a as RARITY_ORDER, f as formatMoney, i as RARITY_CONFIG, m as vaultAudio, o as useGame, r as ItemIcon, s as require_jsx_runtime, v as ITEM_BY_ID, w as createLucideIcon } from "./index-C76aFLRB.js";
-import { t as ArrowUpRight } from "./arrow-up-right-7mCx-yiK.js";
-import { t as Trash2 } from "./trash-2-BQr-bX9R.js";
+import { D as require_react, E as createLucideIcon, O as __toESM, a as RARITY_ORDER, f as formatMoney, i as RARITY_CONFIG, m as vaultAudio, o as useGame, r as ItemIcon, s as require_jsx_runtime, v as ITEM_BY_ID, w as RotateCcw } from "./index-C37Pe77M.js";
+import { t as ArrowUpRight } from "./arrow-up-right-BTkX2GjL.js";
+import { t as Trash2 } from "./trash-2-Dma17qGs.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -253,7 +253,7 @@ var InventoryView = () => {
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "mt-1 text-sm text-slate-400",
-							children: enriched.length === 0 ? "Откройте кейс или заберите ежедневный сундук, чтобы пополнить коллекцию." : "Нет предметов выбранной редкости."
+							children: enriched.length === 0 ? "Откройте кейс, чтобы пополнить коллекцию." : "Нет предметов выбранной редкости."
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -390,7 +390,7 @@ var InventoryView = () => {
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "mt-2 text-sm text-slate-400",
-							children: confirmAction === "sell_all" ? `Будет продано ${enriched.length} предметов на общую сумму ${formatMoney(totalInventoryValue)}.` : "Баланс вернётся к стартовым 2 500 $, история и статистика будут очищены."
+							children: confirmAction === "sell_all" ? `Будет продано ${enriched.length} предметов на общую сумму ${formatMoney(totalInventoryValue)}.` : "Баланс вернётся к 0 $, инвентарь, история и статистика будут очищены."
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "mt-6 flex items-center justify-end gap-3",

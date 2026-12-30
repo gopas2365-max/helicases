@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/UpgraderView-DDVc1Mju.js","assets/trash-2-BQr-bX9R.js","assets/InventoryView-pUqaikAM.js","assets/arrow-up-right-7mCx-yiK.js","assets/WalletView-Dju8DSpQ.js","assets/clock-LYBrF2JG.js","assets/AdminView-DyQwwn71.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/UpgraderView-DvmMbN7G.js","assets/trash-2-Dma17qGs.js","assets/InventoryView-Cg8NF_tb.js","assets/arrow-up-right-BTkX2GjL.js","assets/WalletView-CQ10bKv7.js","assets/clock-BHqbDEui.js","assets/AdminView-4xB_35pA.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -11301,6 +11301,30 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var EyeOff = createLucideIcon("eye-off", [
+	["path", {
+		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+		key: "ct8e1f"
+	}],
+	["path", {
+		d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+		key: "151rxh"
+	}],
+	["path", {
+		d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+		key: "13bj9a"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Eye = createLucideIcon("eye", [["path", {
 	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
 	key: "1nclc0"
@@ -11341,6 +11365,46 @@ var Lock = createLucideIcon("lock", [["rect", {
 	d: "M7 11V7a5 5 0 0 1 10 0v4",
 	key: "fwvmzm"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LogIn = createLucideIcon("log-in", [
+	["path", {
+		d: "m10 17 5-5-5-5",
+		key: "1bsop3"
+	}],
+	["path", {
+		d: "M15 12H3",
+		key: "6jk70r"
+	}],
+	["path", {
+		d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4",
+		key: "u53s6r"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LogOut = createLucideIcon("log-out", [
+	["path", {
+		d: "m16 17 5-5-5-5",
+		key: "1bji2h"
+	}],
+	["path", {
+		d: "M21 12H9",
+		key: "dn1m92"
+	}],
+	["path", {
+		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
+		key: "1uf3rs"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11388,6 +11452,53 @@ var Shield = createLucideIcon("shield", [["path", {
 var Star = createLucideIcon("star", [["path", {
 	d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
 	key: "r04s7s"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserPlus = createLucideIcon("user-plus", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}],
+	["line", {
+		x1: "19",
+		x2: "19",
+		y1: "8",
+		y2: "14",
+		key: "1bvyxn"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "11",
+		y2: "11",
+		key: "1shjgl"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var User = createLucideIcon("user", [["path", {
+	d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+	key: "975kel"
+}], ["circle", {
+	cx: "12",
+	cy: "7",
+	r: "4",
+	key: "17ys0d"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -13757,6 +13868,56 @@ var VaultAudioEngine = class {
 	}
 };
 var vaultAudio = new VaultAudioEngine();
+// src/lib/auth.ts
+function toHex(bytes) {
+	let out = "";
+	for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+	return out;
+}
+function generateSalt() {
+	if (typeof window !== "undefined" && window.crypto && typeof window.crypto.getRandomValues === "function") {
+		const arr = /* @__PURE__ */ new Uint8Array(16);
+		window.crypto.getRandomValues(arr);
+		return toHex(arr);
+	}
+	return `${Date.now().toString(16)}_${Math.random().toString(16).slice(2, 14)}`;
+}
+function fallbackSaltedHash(input) {
+	let h1 = 0xdeadbeef ^ input.length;
+	let h2 = 0x41c6ce57 ^ input.length;
+	let h3 = 0x9e3779b9 ^ input.length;
+	let h4 = 0x85ebca6b ^ input.length;
+	for (let i = 0; i < input.length; i++) {
+		const ch = input.charCodeAt(i);
+		h1 = Math.imul(h1 ^ ch, 0x9e3779b1);
+		h2 = Math.imul(h2 ^ ch, 0x5f356495);
+		h3 = Math.imul(h3 ^ ch + i, 0x85ebca6b);
+		h4 = Math.imul(h4 ^ (ch ^ i << 1), 0xc2b2ae35);
+	}
+	h1 = Math.imul(h1 ^ h1 >>> 16, 0x85ebca6b) ^ Math.imul(h2 ^ h2 >>> 13, 0xc2b2ae35);
+	h2 = Math.imul(h2 ^ h2 >>> 16, 0x85ebca6b) ^ Math.imul(h1 ^ h1 >>> 13, 0xc2b2ae35);
+	h3 = Math.imul(h3 ^ h3 >>> 16, 0x85ebca6b) ^ Math.imul(h4 ^ h4 >>> 13, 0xc2b2ae35);
+	h4 = Math.imul(h4 ^ h4 >>> 16, 0x85ebca6b) ^ Math.imul(h3 ^ h3 >>> 13, 0xc2b2ae35);
+	return [
+		h1,
+		h2,
+		h3,
+		h4
+	].map((v) => (v >>> 0).toString(16).padStart(8, "0")).join("");
+}
+async function hashPassword(password, salt) {
+	const payload = `${salt}:${password}`;
+	if (typeof window !== "undefined" && window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") try {
+		const data = new TextEncoder().encode(payload);
+		const digest = await window.crypto.subtle.digest("SHA-256", data);
+		return `sha256:${toHex(new Uint8Array(digest))}`;
+	} catch {}
+	return `mix:${fallbackSaltedHash(payload)}`;
+}
+async function verifyPassword(password, salt, storedHash) {
+	if (!storedHash || !salt) return false;
+	return await hashPassword(password, salt) === storedHash;
+}
 // src/lib/engine.ts
 function formatMoney(value) {
 	return `${Math.round(value).toLocaleString("ru-RU")} $`;
@@ -13864,9 +14025,8 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // src/context/GameContext.tsx
 var import_jsx_runtime = require_jsx_runtime();
-var STORAGE_KEY = "emerald_vault_state_v2";
-var LEGACY_STORAGE_KEY = "emerald_vault_state_v1";
-var INITIAL_BALANCE = 2500;
+var STORAGE_KEY = "emerald_vault_state_v3";
+var INITIAL_BALANCE = 0;
 var DEFAULT_ADMIN_PIN = "13092012";
 var DEFAULT_STATS = {
 	casesOpened: 0,
@@ -13881,143 +14041,12 @@ var DEFAULT_DAILY = {
 	lastStreakClaimAt: 0,
 	streakDay: 1
 };
-function makeStarterPlayers() {
-	const now = Date.now();
-	return [
-		{
-			id: "player_main",
-			nickname: "Steve",
-			balance: INITIAL_BALANCE,
-			inventory: [
-				{
-					uid: "starter_item_1",
-					itemId: "diamond_pickaxe",
-					source: "Стартовый набор",
-					acquiredAt: now - 12e4
-				},
-				{
-					uid: "starter_item_2",
-					itemId: "golden_apple",
-					source: "Стартовый набор",
-					acquiredAt: now - 9e4
-				},
-				{
-					uid: "starter_item_3",
-					itemId: "emerald_gem",
-					source: "Стартовый набор",
-					acquiredAt: now - 6e4
-				}
-			],
-			history: [],
-			stats: { ...DEFAULT_STATS },
-			daily: { ...DEFAULT_DAILY },
-			createdAt: now - 2592e5
-		},
-		{
-			id: "player_alex",
-			nickname: "Alex_MC",
-			balance: 4820,
-			inventory: [
-				{
-					uid: "demo_alex_1",
-					itemId: "netherite_sword",
-					source: "Багряный",
-					acquiredAt: now - 52e4
-				},
-				{
-					uid: "demo_alex_2",
-					itemId: "turtle_helmet",
-					source: "Подводный",
-					acquiredAt: now - 34e4
-				},
-				{
-					uid: "demo_alex_3",
-					itemId: "music_disc_pigstep",
-					source: "Головы и трофеи",
-					acquiredAt: now - 21e4
-				},
-				{
-					uid: "demo_alex_4",
-					itemId: "diamond_leggings",
-					source: "Броня стража",
-					acquiredAt: now - 11e4
-				}
-			],
-			history: [{
-				id: "demo_hist_alex_1",
-				type: "case",
-				title: "Багряный",
-				detail: "Выпало: Незеритовый меч",
-				itemId: "netherite_sword",
-				success: true,
-				balanceDelta: -1350,
-				timestamp: now - 52e4
-			}],
-			stats: {
-				casesOpened: 14,
-				upgradesAttempted: 5,
-				upgradesWon: 3,
-				contractsCrafted: 2,
-				bestDropValue: 4800,
-				bestDropItemId: "netherite_sword"
-			},
-			daily: { ...DEFAULT_DAILY },
-			createdAt: now - 1728e5
-		},
-		{
-			id: "player_hunter",
-			nickname: "CreeperHunter",
-			balance: 1190,
-			inventory: [
-				{
-					uid: "demo_ch_1",
-					itemId: "creeper_head",
-					source: "Головы и трофеи",
-					acquiredAt: now - 4e5
-				},
-				{
-					uid: "demo_ch_2",
-					itemId: "crossbow_multishot",
-					source: "Арсенал",
-					acquiredAt: now - 28e4
-				},
-				{
-					uid: "demo_ch_3",
-					itemId: "name_tag",
-					source: "Изумрудный",
-					acquiredAt: now - 15e4
-				}
-			],
-			history: [],
-			stats: {
-				casesOpened: 7,
-				upgradesAttempted: 2,
-				upgradesWon: 1,
-				contractsCrafted: 0,
-				bestDropValue: 2280,
-				bestDropItemId: "creeper_head"
-			},
-			daily: { ...DEFAULT_DAILY },
-			createdAt: now - 864e5
-		}
-	];
-}
 function makeDefaultState() {
-	const players = makeStarterPlayers();
 	return {
-		players,
-		activePlayerId: players[0].id,
+		players: [],
+		activePlayerId: null,
 		cases: DEFAULT_CASES,
-		requests: [{
-			id: "req_demo_1",
-			playerId: "player_alex",
-			nickname: "Alex_MC",
-			type: "deposit",
-			amount: 1500,
-			comment: "На открытие кейса «Владыка Незера» (игровые $)",
-			status: "pending",
-			createdAt: Date.now() - 42e4
-		}],
+		requests: [],
 		adminPin: DEFAULT_ADMIN_PIN,
 		soundEnabled: true,
 		fastSpin: false
@@ -14031,59 +14060,32 @@ function loadInitialState() {
 	if (typeof window === "undefined") return makeDefaultState();
 	try {
 		const raw = window.localStorage.getItem(STORAGE_KEY);
-		if (raw) {
-			const parsed = JSON.parse(raw);
-			const players = Array.isArray(parsed.players) && parsed.players.length > 0 ? parsed.players.map((p) => ({
-				...p,
-				balance: typeof p.balance === "number" && Number.isFinite(p.balance) ? Math.max(0, Math.round(p.balance)) : 0,
-				inventory: sanitizeInventory(p.inventory),
-				history: Array.isArray(p.history) ? p.history.slice(0, 80) : [],
-				stats: {
-					...DEFAULT_STATS,
-					...p.stats ?? {}
-				},
-				daily: {
-					...DEFAULT_DAILY,
-					...p.daily ?? {}
-				}
-			})) : makeStarterPlayers();
-			const validCases = Array.isArray(parsed.cases) && parsed.cases.length > 0 ? parsed.cases.filter((c) => c && typeof c.id === "string" && typeof c.name === "string" && Array.isArray(c.drops) && c.drops.length > 0) : DEFAULT_CASES;
-			return {
-				players,
-				activePlayerId: players.some((p) => p.id === parsed.activePlayerId) ? parsed.activePlayerId : players[0].id,
-				cases: validCases.length > 0 ? validCases : DEFAULT_CASES,
-				requests: Array.isArray(parsed.requests) ? parsed.requests : [],
-				adminPin: typeof parsed.adminPin === "string" && parsed.adminPin.trim().length > 0 ? parsed.adminPin.trim() : DEFAULT_ADMIN_PIN,
-				soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
-				fastSpin: typeof parsed.fastSpin === "boolean" ? parsed.fastSpin : false
-			};
-		}
-		const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-		if (legacyRaw) {
-			const legacy = JSON.parse(legacyRaw);
-			const starter = makeStarterPlayers();
-			starter[0] = {
-				...starter[0],
-				balance: typeof legacy.balance === "number" ? Math.max(0, Math.round(legacy.balance)) : INITIAL_BALANCE,
-				inventory: sanitizeInventory(legacy.inventory).length > 0 ? sanitizeInventory(legacy.inventory) : starter[0].inventory,
-				history: Array.isArray(legacy.history) ? legacy.history.slice(0, 80) : [],
-				stats: {
-					...DEFAULT_STATS,
-					...legacy.stats ?? {}
-				},
-				daily: {
-					...DEFAULT_DAILY,
-					...legacy.daily ?? {}
-				}
-			};
-			return {
-				...makeDefaultState(),
-				players: starter,
-				soundEnabled: typeof legacy.soundEnabled === "boolean" ? legacy.soundEnabled : true,
-				fastSpin: typeof legacy.fastSpin === "boolean" ? legacy.fastSpin : false
-			};
-		}
-		return makeDefaultState();
+		if (!raw) return makeDefaultState();
+		const parsed = JSON.parse(raw);
+		const players = Array.isArray(parsed.players) ? parsed.players.map((p) => ({
+			...p,
+			balance: typeof p.balance === "number" && Number.isFinite(p.balance) ? Math.max(0, Math.round(p.balance)) : 0,
+			inventory: sanitizeInventory(p.inventory),
+			history: Array.isArray(p.history) ? p.history.slice(0, 80) : [],
+			stats: {
+				...DEFAULT_STATS,
+				...p.stats ?? {}
+			},
+			daily: {
+				...DEFAULT_DAILY,
+				...p.daily ?? {}
+			}
+		})) : [];
+		const validCases = Array.isArray(parsed.cases) && parsed.cases.length > 0 ? parsed.cases.filter((c) => c && typeof c.id === "string" && typeof c.name === "string" && Array.isArray(c.drops) && c.drops.length > 0) : DEFAULT_CASES;
+		return {
+			players,
+			activePlayerId: typeof parsed.activePlayerId === "string" && players.some((p) => p.id === parsed.activePlayerId) ? parsed.activePlayerId : null,
+			cases: validCases.length > 0 ? validCases : DEFAULT_CASES,
+			requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+			adminPin: typeof parsed.adminPin === "string" && parsed.adminPin.trim().length > 0 ? parsed.adminPin.trim() : DEFAULT_ADMIN_PIN,
+			soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
+			fastSpin: typeof parsed.fastSpin === "boolean" ? parsed.fastSpin : false
+		};
 	} catch {
 		return makeDefaultState();
 	}
@@ -14123,7 +14125,7 @@ var GameProvider = ({ children }) => {
 			flush();
 		};
 	}, []);
-	const activePlayer = import_react.useMemo(() => state.players.find((p) => p.id === state.activePlayerId) ?? state.players[0], [state.players, state.activePlayerId]);
+	const activePlayer = import_react.useMemo(() => state.activePlayerId ? state.players.find((p) => p.id === state.activePlayerId) ?? null : null, [state.players, state.activePlayerId]);
 	const pendingRequestsCount = import_react.useMemo(() => state.requests.filter((r) => r.status === "pending").length, [state.requests]);
 	const dismissToast = import_react.useCallback((id) => {
 		setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -14140,10 +14142,13 @@ var GameProvider = ({ children }) => {
 		}, 3600);
 	}, [dismissToast]);
 	const updateActivePlayer = import_react.useCallback((updater) => {
-		setState((prev) => ({
-			...prev,
-			players: prev.players.map((p) => p.id === prev.activePlayerId ? updater(p) : p)
-		}));
+		setState((prev) => {
+			if (!prev.activePlayerId) return prev;
+			return {
+				...prev,
+				players: prev.players.map((p) => p.id === prev.activePlayerId ? updater(p) : p)
+			};
+		});
 	}, []);
 	const setActiveTab = import_react.useCallback((tab) => {
 		if (tab === "admin" && !isAdminUnlocked) {
@@ -14196,6 +14201,89 @@ var GameProvider = ({ children }) => {
 		}));
 		pushToast("PIN-код администратора обновлён", "success");
 		return true;
+	}, [pushToast]);
+	const registerPlayer = import_react.useCallback(async (nickname, password) => {
+		const cleanNick = nickname.trim();
+		const cleanPass = password;
+		if (cleanNick.length < 2) return {
+			ok: false,
+			error: "Ник должен быть не короче 2 символов"
+		};
+		if (cleanNick.length > 24) return {
+			ok: false,
+			error: "Ник не должен быть длиннее 24 символов"
+		};
+		if (cleanPass.length < 4) return {
+			ok: false,
+			error: "Пароль должен быть не короче 4 символов"
+		};
+		if (stateRef.current.players.some((p) => p.nickname.toLowerCase() === cleanNick.toLowerCase())) return {
+			ok: false,
+			error: "Игрок с таким ником уже зарегистрирован"
+		};
+		const salt = generateSalt();
+		const hash = await hashPassword(cleanPass, salt);
+		const created = {
+			id: generateUid("plr"),
+			nickname: cleanNick,
+			passwordSalt: salt,
+			passwordHash: hash,
+			balance: INITIAL_BALANCE,
+			inventory: [],
+			history: [],
+			stats: { ...DEFAULT_STATS },
+			daily: { ...DEFAULT_DAILY },
+			createdAt: Date.now()
+		};
+		setState((prev) => ({
+			...prev,
+			players: [...prev.players, created],
+			activePlayerId: created.id
+		}));
+		setActiveTabState("cases");
+		setPreselectedUpgradeUid(null);
+		pushToast(`Добро пожаловать, ${cleanNick}!`, "success");
+		return { ok: true };
+	}, [pushToast]);
+	const loginPlayer = import_react.useCallback(async (nickname, password) => {
+		const cleanNick = nickname.trim();
+		if (!cleanNick || !password) return {
+			ok: false,
+			error: "Введите ник и пароль"
+		};
+		const found = stateRef.current.players.find((p) => p.nickname.toLowerCase() === cleanNick.toLowerCase());
+		if (!found) return {
+			ok: false,
+			error: "Игрок с таким ником не найден"
+		};
+		if (!found.passwordHash || !found.passwordSalt) return {
+			ok: false,
+			error: "У этого профиля не задан пароль. Обратитесь к админу."
+		};
+		if (!await verifyPassword(password, found.passwordSalt, found.passwordHash)) {
+			vaultAudio.playLose();
+			return {
+				ok: false,
+				error: "Неверный пароль"
+			};
+		}
+		setState((prev) => ({
+			...prev,
+			activePlayerId: found.id
+		}));
+		setActiveTabState("cases");
+		setPreselectedUpgradeUid(null);
+		pushToast(`С возвращением, ${found.nickname}!`, "success");
+		return { ok: true };
+	}, [pushToast]);
+	const logoutPlayer = import_react.useCallback(() => {
+		setState((prev) => ({
+			...prev,
+			activePlayerId: null
+		}));
+		setPreselectedUpgradeUid(null);
+		setActiveTabState("cases");
+		pushToast("Вы вышли из аккаунта", "neutral");
 	}, [pushToast]);
 	const switchPlayer = import_react.useCallback((playerId) => {
 		const found = state.players.find((p) => p.id === playerId);
@@ -14316,7 +14404,7 @@ var GameProvider = ({ children }) => {
 		}));
 	}, [updateActivePlayer]);
 	const sellItems = import_react.useCallback((uids) => {
-		if (uids.length === 0) return 0;
+		if (!activePlayer || uids.length === 0) return 0;
 		const uidSet = new Set(uids);
 		let earned = 0;
 		let soldCount = 0;
@@ -14348,7 +14436,7 @@ var GameProvider = ({ children }) => {
 		pushToast(`Продано на ${formatMoney(earned)}`, "gold");
 		return earned;
 	}, [
-		activePlayer.inventory,
+		activePlayer,
 		updateActivePlayer,
 		pushToast
 	]);
@@ -14373,34 +14461,16 @@ var GameProvider = ({ children }) => {
 		updateActivePlayer((p) => ({
 			...p,
 			balance: INITIAL_BALANCE,
-			inventory: [
-				{
-					uid: generateUid("itm"),
-					itemId: "diamond_pickaxe",
-					source: "Стартовый набор",
-					acquiredAt: Date.now()
-				},
-				{
-					uid: generateUid("itm"),
-					itemId: "golden_apple",
-					source: "Стартовый набор",
-					acquiredAt: Date.now()
-				},
-				{
-					uid: generateUid("itm"),
-					itemId: "emerald_gem",
-					source: "Стартовый набор",
-					acquiredAt: Date.now()
-				}
-			],
+			inventory: [],
 			history: [],
 			stats: { ...DEFAULT_STATS },
 			daily: { ...DEFAULT_DAILY }
 		}));
 		setPreselectedUpgradeUid(null);
-		pushToast(`Прогресс сброшен к стартовым ${formatMoney(INITIAL_BALANCE)}`, "neutral");
+		pushToast("Прогресс сброшен: баланс 0 $, инвентарь очищен", "neutral");
 	}, [updateActivePlayer, pushToast]);
 	const submitMoneyRequest = import_react.useCallback((type, nickname, amount, comment) => {
+		if (!activePlayer) return false;
 		const cleanNick = nickname.trim();
 		const rounded = Math.round(amount);
 		if (!cleanNick) {
@@ -14455,11 +14525,7 @@ var GameProvider = ({ children }) => {
 		vaultAudio.playCoin();
 		pushToast(type === "deposit" ? `Заявка на пополнение ${formatMoney(rounded)} отправлена админу` : `Заявка на вывод ${formatMoney(rounded)} отправлена админу`, "success");
 		return true;
-	}, [
-		activePlayer.id,
-		activePlayer.balance,
-		pushToast
-	]);
+	}, [activePlayer, pushToast]);
 	const approveMoneyRequest = import_react.useCallback((requestId, adminComment = "") => {
 		const targetReq = state.requests.find((r) => r.id === requestId && r.status === "pending");
 		if (!targetReq) return false;
@@ -14644,11 +14710,11 @@ var GameProvider = ({ children }) => {
 	const value = import_react.useMemo(() => ({
 		activePlayer,
 		players: state.players,
-		balance: activePlayer.balance,
-		inventory: activePlayer.inventory,
-		history: activePlayer.history,
-		stats: activePlayer.stats,
-		daily: activePlayer.daily,
+		balance: activePlayer?.balance ?? 0,
+		inventory: activePlayer?.inventory ?? [],
+		history: activePlayer?.history ?? [],
+		stats: activePlayer?.stats ?? DEFAULT_STATS,
+		daily: activePlayer?.daily ?? DEFAULT_DAILY,
 		cases: state.cases,
 		requests: state.requests,
 		pendingRequestsCount,
@@ -14664,6 +14730,9 @@ var GameProvider = ({ children }) => {
 		openAdminModal,
 		adminModalOpen,
 		closeAdminModal,
+		registerPlayer,
+		loginPlayer,
+		logoutPlayer,
 		setActiveTab,
 		switchPlayer,
 		createPlayer,
@@ -14702,6 +14771,9 @@ var GameProvider = ({ children }) => {
 		openAdminModal,
 		adminModalOpen,
 		closeAdminModal,
+		registerPlayer,
+		loginPlayer,
+		logoutPlayer,
 		setActiveTab,
 		switchPlayer,
 		createPlayer,
@@ -14831,6 +14903,239 @@ var AdminPinModal = () => {
 				})]
 			})]
 		})
+	});
+};
+// src/components/AuthScreen.tsx
+var AuthScreen = () => {
+	const { players, registerPlayer, loginPlayer, openAdminModal } = useGame();
+	const [mode, setMode] = import_react.useState("register");
+	const [nickname, setNickname] = import_react.useState("");
+	const [password, setPassword] = import_react.useState("");
+	const [showPassword, setShowPassword] = import_react.useState(false);
+	const [error, setError] = import_react.useState("");
+	const [submitting, setSubmitting] = import_react.useState(false);
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		if (submitting) return;
+		setError("");
+		setSubmitting(true);
+		try {
+			const result = mode === "register" ? await registerPlayer(nickname, password) : await loginPlayer(nickname, password);
+			if (!result.ok) setError(result.error || "Не удалось выполнить вход");
+		} finally {
+			setSubmitting(false);
+		}
+	};
+	const switchMode = (next) => {
+		setMode(next);
+		setError("");
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "relative flex min-h-screen flex-col bg-[#0D0F13] text-[#F1F5F9]",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-40",
+				style: { backgroundImage: `url(${HERO_VAULT_IMAGE})` }
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "obsidian-grid pointer-events-none fixed inset-0 z-0 opacity-68"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-end px-4 pt-4 sm:px-6",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: openAdminModal,
+					className: "flex h-9 items-center gap-1.5 rounded-[3px] border border-white/[0.1] bg-[#181D26]/90 px-3 text-xs font-semibold text-slate-300 transition-colors hover:border-amber-400/50 hover:text-amber-300",
+					title: "Панель администратора",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Админ" })]
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("main", {
+				className: "relative z-10 flex flex-1 items-center justify-center px-4 py-8",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "mc-panel animate-fade-up w-full max-w-md p-6 sm:p-8",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-col items-center text-center",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+									src: SITE_LOGO_IMAGE,
+									alt: "HeliCases",
+									decoding: "async",
+									className: "h-14 w-14 rounded-[6px] border border-amber-400/50 object-cover shadow-[0_0_20px_rgba(245,158,11,0.3)]"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
+									className: "font-display mt-3 text-3xl font-bold tracking-wide text-white",
+									children: ["Heli", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-amber-400",
+										children: "Cases"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "mt-1 text-xs text-slate-400",
+									children: mode === "register" ? "Создайте аккаунт игрока, чтобы войти на сайт" : "Войдите в свой аккаунт по нику и паролю"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mt-6 grid grid-cols-2 gap-1.5 rounded-[4px] border border-white/[0.08] bg-[#0D1015] p-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => switchMode("register"),
+								className: `flex items-center justify-center gap-1.5 rounded-[3px] px-3 py-2 text-xs font-bold transition-colors ${mode === "register" ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50" : "text-slate-400 hover:text-white"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "h-3.5 w-3.5" }), "Регистрация"]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => switchMode("login"),
+								className: `flex items-center justify-center gap-1.5 rounded-[3px] px-3 py-2 text-xs font-bold transition-colors ${mode === "login" ? "bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/50" : "text-slate-400 hover:text-white"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogIn, { className: "h-3.5 w-3.5" }), "Вход"]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+							onSubmit: handleSubmit,
+							className: "mt-5 space-y-4",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "auth-nickname",
+									className: "mb-1.5 block text-xs font-medium text-slate-300",
+									children: ["Ник в Minecraft ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-rose-400",
+										children: "*"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "relative",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(User, { className: "pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										id: "auth-nickname",
+										type: "text",
+										required: true,
+										minLength: 2,
+										maxLength: 24,
+										autoComplete: "username",
+										value: nickname,
+										onChange: (e) => {
+											setNickname(e.target.value);
+											setError("");
+										},
+										placeholder: "Введите ваш ник",
+										className: "mc-input w-full py-2.5 pr-3 pl-9 text-sm text-white placeholder:text-slate-500"
+									})]
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "auth-password",
+									className: "mb-1.5 block text-xs font-medium text-slate-300",
+									children: ["Пароль ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-rose-400",
+										children: "*"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "relative",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											id: "auth-password",
+											type: showPassword ? "text" : "password",
+											required: true,
+											minLength: mode === "register" ? 4 : 1,
+											autoComplete: mode === "register" ? "new-password" : "current-password",
+											value: password,
+											onChange: (e) => {
+												setPassword(e.target.value);
+												setError("");
+											},
+											placeholder: mode === "register" ? "Минимум 4 символа" : "Введите пароль",
+											className: "mc-input w-full py-2.5 pr-10 pl-9 text-sm text-white placeholder:text-slate-500"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setShowPassword((v) => !v),
+											className: "absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-200",
+											"aria-label": showPassword ? "Скрыть пароль" : "Показать пароль",
+											children: showPassword ? /* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "h-4 w-4" })
+										})
+									]
+								})] }),
+								error && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "rounded-[3px] border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300",
+									children: error
+								}),
+								mode === "login" && players.length === 0 && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "rounded-[3px] border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200",
+									children: "Пока нет зарегистрированных аккаунтов — перейдите во вкладку «Регистрация»."
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "submit",
+									disabled: submitting,
+									className: `w-full py-3 text-sm font-extrabold tracking-wide ${mode === "register" ? "mc-btn-emerald text-[#042116]" : "mc-btn-gold"}`,
+									children: submitting ? "Подождите..." : mode === "register" ? "Зарегистрироваться и войти" : "Войти"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "mt-4 text-center text-[11px] leading-relaxed text-slate-400",
+							children: [
+								"Стартовый баланс нового игрока — ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-emerald-400",
+									children: "0 $"
+								}),
+								". Все деньги ($) — виртуальные игровые деньги."
+							]
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
+				className: "relative z-10 border-t border-white/[0.08] bg-[#0D1015]/95 py-4",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 text-center text-xs text-slate-400 sm:flex-row sm:px-6 sm:text-left",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: SITE_LOGO_IMAGE,
+								alt: "HeliCases",
+								loading: "lazy",
+								decoding: "async",
+								className: "h-5 w-5 rounded-[3px] border border-amber-400/40 object-cover"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-display text-sm text-slate-200",
+								children: ["Heli", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "Cases"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center justify-center gap-x-2 gap-y-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Сайт оформлен и принадлежит проекту ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-slate-200",
+									children: "HeliWorld"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-white/20",
+									children: "·"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("a", {
+									href: "https://discord.gg/ynvnMBZstE",
+									target: "_blank",
+									rel: "noopener noreferrer",
+									className: "font-semibold text-indigo-400 underline-offset-2 transition-colors hover:text-indigo-300 hover:underline",
+									children: "Discord: https://discord.gg/ynvnMBZstE"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-slate-500",
+							children: "Все деньги ($) — виртуальные игровые деньги"
+						})
+					]
+				})
+			})
+		]
 	});
 };
 // src/types.ts
@@ -15755,7 +16060,7 @@ var NAV_ITEMS = [
 	}
 ];
 var Header = () => {
-	const { activeTab, setActiveTab, balance, soundEnabled, toggleSound, isAdminUnlocked, openAdminModal, pendingRequestsCount } = useGame();
+	const { activeTab, setActiveTab, activePlayer, balance, soundEnabled, toggleSound, isAdminUnlocked, openAdminModal, pendingRequestsCount, logoutPlayer } = useGame();
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("header", {
 		className: "sticky top-0 z-40 border-b-2 border-[#07080B] bg-[#12161D]/96 shadow-[0_2px_14px_rgba(0,0,0,0.48)]",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -15829,6 +16134,14 @@ var Header = () => {
 							className: "mc-btn-emerald font-mono-num inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 text-sm font-bold text-[#042116]",
 							title: "Кошелёк и заявки (игровые $)",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Wallet, { className: "h-3.5 w-3.5" }), formatMoney(balance)]
+						}),
+						activePlayer && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: logoutPlayer,
+							className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-white/[0.1] bg-[#181D26] text-slate-300 transition-colors hover:border-rose-400/50 hover:text-rose-300",
+							title: `Выйти (${activePlayer.nickname})`,
+							"aria-label": "Выйти из аккаунта",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "h-4 w-4" })
 						})
 					]
 				})
@@ -15982,10 +16295,10 @@ var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, 
 * @license
 * SPDX-License-Identifier: Apache-2.0
 */
-var UpgraderView = import_react.lazy(() => __vitePreloadThunk(() => import("./UpgraderView-DDVc1Mju.js").then((m) => () => ({ default: m.UpgraderView })), __vite__mapDeps([0,1])));
-var InventoryView = import_react.lazy(() => __vitePreloadThunk(() => import("./InventoryView-pUqaikAM.js").then((m) => () => ({ default: m.InventoryView })), __vite__mapDeps([2,3,1])));
-var WalletView = import_react.lazy(() => __vitePreloadThunk(() => import("./WalletView-Dju8DSpQ.js").then((m) => () => ({ default: m.WalletView })), __vite__mapDeps([4,3,5])));
-var AdminView = import_react.lazy(() => __vitePreloadThunk(() => import("./AdminView-DyQwwn71.js").then((m) => () => ({ default: m.AdminView })), __vite__mapDeps([6,5,1])));
+var UpgraderView = import_react.lazy(() => __vitePreloadThunk(() => import("./UpgraderView-DvmMbN7G.js").then((m) => () => ({ default: m.UpgraderView })), __vite__mapDeps([0,1])));
+var InventoryView = import_react.lazy(() => __vitePreloadThunk(() => import("./InventoryView-Cg8NF_tb.js").then((m) => () => ({ default: m.InventoryView })), __vite__mapDeps([2,3,1])));
+var WalletView = import_react.lazy(() => __vitePreloadThunk(() => import("./WalletView-CQ10bKv7.js").then((m) => () => ({ default: m.WalletView })), __vite__mapDeps([4,3,5])));
+var AdminView = import_react.lazy(() => __vitePreloadThunk(() => import("./AdminView-4xB_35pA.js").then((m) => () => ({ default: m.AdminView })), __vite__mapDeps([6,5,1])));
 var TabFallback = () => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 	className: "mx-auto flex min-h-[40vh] max-w-[1280px] items-center justify-center px-4",
 	children: /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -15994,7 +16307,12 @@ var TabFallback = () => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 	})
 });
 var VaultShell = () => {
-	const { activeTab } = useGame();
+	const { activeTab, activePlayer, isAdminUnlocked } = useGame();
+	if (!activePlayer && !(isAdminUnlocked && activeTab === "admin")) return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(AuthScreen, {}),
+		/* @__PURE__ */ import_jsx_runtime.jsx(AdminPinModal, {}),
+		/* @__PURE__ */ import_jsx_runtime.jsx(ToastContainer, {})
+	] });
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "relative flex min-h-screen flex-col bg-[#0D0F13] text-[#F1F5F9]",
 		children: [
@@ -16087,4 +16405,4 @@ function App() {
 }
 // src/main.tsx
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(App, {}));
-export { RotateCcw as C, __toESM as E, Search as S, require_react as T, CATALOG_ITEMS as _, RARITY_ORDER as a, Wallet as b, calculateCaseRtp as c, findClosestTargetForMultiplier as d, formatMoney as f, CASE_IMAGE_PRESETS as g, CASE_COLLECTIONS as h, RARITY_CONFIG as i, calculateUpgradeChance as l, vaultAudio as m, CaseImage as n, useGame as o, formatPercent as p, ItemIcon as r, require_jsx_runtime as s, ParticleBurst as t, calculateUpgradeMultiplier as u, ITEM_BY_ID as v, createLucideIcon as w, Shield as x, X as y };
+export { Search as C, require_react as D, createLucideIcon as E, __toESM as O, Shield as S, LogOut as T, CATALOG_ITEMS as _, RARITY_ORDER as a, Wallet as b, calculateCaseRtp as c, findClosestTargetForMultiplier as d, formatMoney as f, CASE_IMAGE_PRESETS as g, CASE_COLLECTIONS as h, RARITY_CONFIG as i, calculateUpgradeChance as l, vaultAudio as m, CaseImage as n, useGame as o, formatPercent as p, ItemIcon as r, require_jsx_runtime as s, ParticleBurst as t, calculateUpgradeMultiplier as u, ITEM_BY_ID as v, RotateCcw as w, UserPlus as x, X as y };

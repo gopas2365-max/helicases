@@ -1,6 +1,6 @@
-import { E as __toESM, T as require_react, b as Wallet, f as formatMoney, m as vaultAudio, o as useGame, s as require_jsx_runtime, w as createLucideIcon } from "./index-C76aFLRB.js";
-import { t as ArrowUpRight } from "./arrow-up-right-7mCx-yiK.js";
-import { n as CircleX, r as CircleCheck, t as Clock } from "./clock-LYBrF2JG.js";
+import { D as require_react, E as createLucideIcon, O as __toESM, b as Wallet, f as formatMoney, m as vaultAudio, o as useGame, s as require_jsx_runtime } from "./index-C37Pe77M.js";
+import { t as ArrowUpRight } from "./arrow-up-right-BTkX2GjL.js";
+import { n as CircleX, r as CircleCheck, t as Clock } from "./clock-BHqbDEui.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -42,13 +42,17 @@ var import_jsx_runtime = require_jsx_runtime();
 var WalletView = () => {
 	const { activePlayer, requests, submitMoneyRequest } = useGame();
 	const [reqType, setReqType] = import_react.useState("deposit");
-	const [nickname, setNickname] = import_react.useState(activePlayer.nickname);
+	const [nickname, setNickname] = import_react.useState(activePlayer?.nickname ?? "");
 	const [amountStr, setAmountStr] = import_react.useState("500");
 	const [comment, setComment] = import_react.useState("");
 	import_react.useEffect(() => {
-		setNickname(activePlayer.nickname);
-	}, [activePlayer.id, activePlayer.nickname]);
-	const myRequests = import_react.useMemo(() => requests.filter((r) => r.playerId === activePlayer.id), [requests, activePlayer.id]);
+		if (activePlayer) setNickname(activePlayer.nickname);
+	}, [activePlayer?.id, activePlayer?.nickname]);
+	const myRequests = import_react.useMemo(() => activePlayer ? requests.filter((r) => r.playerId === activePlayer.id) : [], [requests, activePlayer?.id]);
+	if (!activePlayer) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "mx-auto max-w-[1000px] px-4 py-12 text-center text-sm text-slate-400",
+		children: "Войдите в аккаунт игрока, чтобы отправлять заявки."
+	});
 	const handleSubmit = (e) => {
 		e.preventDefault();
 		const numeric = Number(amountStr.replace(/\s+/g, "").replace(",", "."));

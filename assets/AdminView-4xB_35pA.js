@@ -1,6 +1,6 @@
-import { C as RotateCcw, E as __toESM, S as Search, T as require_react, _ as CATALOG_ITEMS, c as calculateCaseRtp, f as formatMoney, g as CASE_IMAGE_PRESETS, h as CASE_COLLECTIONS, i as RARITY_CONFIG, n as CaseImage, o as useGame, p as formatPercent, r as ItemIcon, s as require_jsx_runtime, v as ITEM_BY_ID, w as createLucideIcon, x as Shield } from "./index-C76aFLRB.js";
-import { n as CircleX, r as CircleCheck, t as Clock } from "./clock-LYBrF2JG.js";
-import { t as Trash2 } from "./trash-2-BQr-bX9R.js";
+import { C as Search, D as require_react, E as createLucideIcon, O as __toESM, S as Shield, T as LogOut, _ as CATALOG_ITEMS, c as calculateCaseRtp, f as formatMoney, g as CASE_IMAGE_PRESETS, h as CASE_COLLECTIONS, i as RARITY_CONFIG, n as CaseImage, o as useGame, p as formatPercent, r as ItemIcon, s as require_jsx_runtime, v as ITEM_BY_ID, w as RotateCcw, x as UserPlus } from "./index-C37Pe77M.js";
+import { n as CircleX, r as CircleCheck, t as Clock } from "./clock-BHqbDEui.js";
+import { t as Trash2 } from "./trash-2-Dma17qGs.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -60,26 +60,6 @@ var KeyRound = createLucideIcon("key-round", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var LogOut = createLucideIcon("log-out", [
-	["path", {
-		d: "m16 17 5-5-5-5",
-		key: "1bji2h"
-	}],
-	["path", {
-		d: "M21 12H9",
-		key: "dn1m92"
-	}],
-	["path", {
-		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
-		key: "1uf3rs"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Package = createLucideIcon("package", [
 	["path", {
 		d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
@@ -126,38 +106,6 @@ var Settings = createLucideIcon("settings", [["path", {
 	r: "3",
 	key: "1v7zrd"
 }]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserPlus = createLucideIcon("user-plus", [
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}],
-	["line", {
-		x1: "19",
-		x2: "19",
-		y1: "8",
-		y2: "14",
-		key: "1bvyxn"
-	}],
-	["line", {
-		x1: "22",
-		x2: "16",
-		y1: "11",
-		y2: "11",
-		key: "1shjgl"
-	}]
-]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -668,7 +616,7 @@ var AdminView = () => {
 							showCreatePlayer && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 								onSubmit: (e) => {
 									e.preventDefault();
-									const created = createPlayer(newPlayerNick, 1e3);
+									const created = createPlayer(newPlayerNick, 0);
 									if (created) {
 										setSelectedPlayerId(created.id);
 										setOpNickname(created.nickname);
@@ -689,12 +637,15 @@ var AdminView = () => {
 									children: "Создать"
 								})]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "space-y-2",
-								children: filteredPlayers.map((p) => {
+								children: [filteredPlayers.length === 0 && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "py-6 text-center text-xs text-slate-500",
+									children: "Пока нет зарегистрированных игроков."
+								}), filteredPlayers.map((p) => {
 									const invVal = p.inventory.reduce((s, it) => s + (ITEM_BY_ID[it.itemId]?.price ?? 0), 0);
 									const active = inspectedPlayer?.id === p.id;
-									const isCurrentSession = p.id === activePlayer.id;
+									const isCurrentSession = p.id === activePlayer?.id;
 									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: () => {
@@ -723,7 +674,7 @@ var AdminView = () => {
 											children: formatMoney(p.balance)
 										})]
 									}, p.id);
-								})
+								})]
 							})
 						]
 					})]
@@ -745,7 +696,7 @@ var AdminView = () => {
 							]
 						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-3",
-							children: [inspectedPlayer.id !== activePlayer.id && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							children: [inspectedPlayer.id !== activePlayer?.id && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => switchPlayer(inspectedPlayer.id),
 								className: "mc-btn-dark px-3 py-1.5 text-xs font-semibold text-sky-300",
