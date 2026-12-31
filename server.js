@@ -556,7 +556,12 @@ var MAX_HISTORY_PER_PLAYER = 80;
 var PLAYER_COOKIE_NAME = "helicases_player_session";
 var SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 var SESSION_TTL_MS = SESSION_TTL_SECONDS * 1e3;
+var PLUGIN_CLAIM_LEASE_MS = 3 * 60 * 1e3;
+var PLUGIN_ONLINE_WINDOW_MS = 60 * 1e3;
+var MC_NICKNAME_RE = /^[A-Za-z0-9_]{2,20}$/;
+var DEFAULT_INSUFFICIENT_MC_MSG = "\u041E\u0428\u0418\u0411\u041A\u0410 \u041F\u041E\u041F\u041E\u041B\u041D\u0415\u041D\u0418\u0415 \u043D\u0435 \u0434\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E \u0434\u0435\u043D\u0435\u0433 \u043D\u0430 \u0431\u0430\u043B\u0430\u043D\u0441\u0435 \u043C\u0430\u0439\u043D\u043A\u0440\u0430\u0444\u0442 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430";
 var failedAttempts = /* @__PURE__ */ new Map();
+var lastPluginSavedAt = 0;
 function checkRateLimit(ip) {
   const now = Date.now();
   const entry = failedAttempts.get(ip);
@@ -622,7 +627,10 @@ function loadDb() {
       requests: Array.isArray(parsed.requests) ? parsed.requests : [],
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
       adminPinSalt: typeof parsed.adminPinSalt === "string" ? parsed.adminPinSalt : void 0,
-      adminPinHash: typeof parsed.adminPinHash === "string" ? parsed.adminPinHash : void 0
+      adminPinHash: typeof parsed.adminPinHash === "string" ? parsed.adminPinHash : void 0,
+      pluginKeyHash: typeof parsed.pluginKeyHash === "string" ? parsed.pluginKeyHash : void 0,
+      pluginLastSeenAt: typeof parsed.pluginLastSeenAt === "number" ? parsed.pluginLastSeenAt : void 0,
+      pluginServerName: typeof parsed.pluginServerName === "string" ? parsed.pluginServerName : void 0
     };
   } catch (err) {
     console.error("Failed to load DB, initializing empty DB:", err);
@@ -775,6 +783,51 @@ function requirePlayer(req, res, next) {
   }
   req.session = session;
   req.player = player;
+  next();
+}
+function isPluginKeyConfigured() {
+  const envKey = (process.env.PLUGIN_API_KEY || "").trim();
+  return envKey.length >= 16 || Boolean(db.pluginKeyHash);
+}
+function verifyPluginKey(rawKey) {
+  const candidate = rawKey.trim();
+  if (candidate.length < 16) return false;
+  const envKey = (process.env.PLUGIN_API_KEY || "").trim();
+  if (envKey.length > 0) {
+    const a2 = Buffer.from(candidate);
+    const b2 = Buffer.from(envKey);
+    if (a2.length !== b2.length) return false;
+    return crypto.timingSafeEqual(a2, b2);
+  }
+  if (!db.pluginKeyHash) return false;
+  const a = Buffer.from(hashToken(candidate), "hex");
+  const b = Buffer.from(db.pluginKeyHash, "hex");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+function requirePlugin(req, res, next) {
+  const ip = getClientIp(req);
+  if (!checkRateLimit(ip)) {
+    res.status(429).json({ error: "\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0443\u0434\u0430\u0447\u043D\u044B\u0445 \u043F\u043E\u043F\u044B\u0442\u043E\u043A \u0430\u0432\u0442\u043E\u0440\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u043B\u0430\u0433\u0438\u043D\u0430" });
+    return;
+  }
+  const headerKey = typeof req.headers["x-plugin-key"] === "string" ? req.headers["x-plugin-key"] : getBearerToken(req) || "";
+  if (!isPluginKeyConfigured()) {
+    res.status(503).json({ error: "API-\u043A\u043B\u044E\u0447 \u043F\u043B\u0430\u0433\u0438\u043D\u0430 \u0435\u0449\u0451 \u043D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u0432 \u0430\u0434\u043C\u0438\u043D-\u043F\u0430\u043D\u0435\u043B\u0438 \u0438\u043B\u0438 .env" });
+    return;
+  }
+  if (!verifyPluginKey(headerKey)) {
+    recordFailedAttempt(ip);
+    res.status(401).json({ error: "\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 API-\u043A\u043B\u044E\u0447 \u043F\u043B\u0430\u0433\u0438\u043D\u0430" });
+    return;
+  }
+  clearFailedAttempts(ip);
+  const now = Date.now();
+  db.pluginLastSeenAt = now;
+  const serverName = safeStr(req.headers["x-plugin-server"], 64);
+  if (serverName) {
+    db.pluginServerName = serverName;
+  }
   next();
 }
 function requireAdmin(req, res, next) {
@@ -1134,12 +1187,16 @@ async function startServer() {
   app.post("/api/me/requests", requirePlayer, (req, res) => {
     const player = req.player;
     const type = req.body?.type === "withdraw" ? "withdraw" : "deposit";
-    const nickname = safeStr(req.body?.nickname, 24) || player.nickname;
+    const nickname = safeStr(req.body?.nickname, 20) || player.nickname;
     const amountRaw = Number(req.body?.amount);
     const amount = Number.isFinite(amountRaw) ? Math.round(amountRaw) : 0;
     const comment = safeStr(req.body?.comment, 300);
-    if (amount <= 0) {
-      res.status(400).json({ error: "\u0421\u0443\u043C\u043C\u0430 \u0434\u043E\u043B\u0436\u043D\u0430 \u0431\u044B\u0442\u044C \u0431\u043E\u043B\u044C\u0448\u0435 0 $" });
+    if (!MC_NICKNAME_RE.test(nickname)) {
+      res.status(400).json({ error: "\u041D\u0438\u043A \u0432 Minecraft \u0434\u043E\u043B\u0436\u0435\u043D \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u0442\u044C 2\u201320 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432 (\u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0430, \u0446\u0438\u0444\u0440\u044B \u0438\u043B\u0438 _)" });
+      return;
+    }
+    if (amount <= 0 || amount > 1e9) {
+      res.status(400).json({ error: "\u0421\u0443\u043C\u043C\u0430 \u0434\u043E\u043B\u0436\u043D\u0430 \u0431\u044B\u0442\u044C \u043E\u0442 1 \u0434\u043E 1 000 000 000 $" });
       return;
     }
     if (type === "withdraw" && player.balance < amount) {
@@ -1172,6 +1229,104 @@ async function startServer() {
       request: requestRecord,
       requests: db.requests.filter((r) => r.playerId === player.id)
     });
+  });
+  app.post("/api/plugin/poll", requirePlugin, (req, res) => {
+    const now = Date.now();
+    const limitRaw = Number(req.body?.limit ?? 10);
+    const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(25, Math.round(limitRaw))) : 10;
+    const tasks = [];
+    const ordered = [...db.requests].sort((a, b) => a.createdAt - b.createdAt);
+    let dirty = false;
+    for (const r of ordered) {
+      if (tasks.length >= limit) break;
+      if (r.status !== "pending") continue;
+      if (r.claimedAt && now - r.claimedAt < PLUGIN_CLAIM_LEASE_MS) continue;
+      if (!MC_NICKNAME_RE.test(r.nickname) || !Number.isInteger(r.amount) || r.amount <= 0) {
+        continue;
+      }
+      r.claimedAt = now;
+      dirty = true;
+      tasks.push({
+        id: r.id,
+        type: r.type,
+        nickname: r.nickname,
+        amount: r.amount,
+        createdAt: r.createdAt
+      });
+    }
+    if (dirty || now - lastPluginSavedAt > 2e4) {
+      lastPluginSavedAt = now;
+      saveDb(db);
+    }
+    res.json({ ok: true, tasks });
+  });
+  app.post("/api/plugin/complete", requirePlugin, (req, res) => {
+    const requestId = safeStr(req.body?.requestId, 80);
+    const success = Boolean(req.body?.success);
+    const errorMessage = safeStr(req.body?.errorMessage, 240);
+    const note = safeStr(req.body?.note, 240);
+    if (!requestId) {
+      res.status(400).json({ error: "\u041D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D requestId" });
+      return;
+    }
+    const targetReq = db.requests.find((r) => r.id === requestId);
+    if (!targetReq) {
+      res.status(404).json({ error: "\u0417\u0430\u044F\u0432\u043A\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430" });
+      return;
+    }
+    if (targetReq.status !== "pending") {
+      res.json({ ok: true, alreadyResolved: true, status: targetReq.status });
+      return;
+    }
+    const player = db.players.find((p) => p.id === targetReq.playerId) || db.players.find((p) => p.nickname.toLowerCase() === targetReq.nickname.toLowerCase());
+    targetReq.resolvedAt = Date.now();
+    targetReq.resolvedBy = "plugin";
+    targetReq.claimedAt = void 0;
+    if (success) {
+      targetReq.status = "approved";
+      targetReq.adminComment = note || (targetReq.type === "deposit" ? "\u041F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u043E \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438 \u0441 Minecraft-\u0441\u0435\u0440\u0432\u0435\u0440\u0430" : "\u0412\u044B\u0434\u0430\u043D\u043E \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438 \u043D\u0430 Minecraft-\u0441\u0435\u0440\u0432\u0435\u0440\u0435");
+      if (player) {
+        if (targetReq.type === "deposit") {
+          player.balance += targetReq.amount;
+          pushHistory(player, {
+            type: "deposit",
+            title: "\u041F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u043E (Minecraft)",
+            detail: `${targetReq.nickname} \xB7 +${targetReq.amount.toLocaleString("ru-RU")} $`,
+            balanceDelta: targetReq.amount
+          });
+        } else {
+          pushHistory(player, {
+            type: "withdraw",
+            title: "\u0412\u044B\u0432\u043E\u0434 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D (Minecraft)",
+            detail: `${targetReq.nickname} \xB7 \u0432\u044B\u0434\u0430\u043D\u043E ${targetReq.amount.toLocaleString("ru-RU")} $`,
+            balanceDelta: 0
+          });
+        }
+      }
+    } else {
+      targetReq.status = "rejected";
+      targetReq.adminComment = errorMessage || (targetReq.type === "deposit" ? DEFAULT_INSUFFICIENT_MC_MSG : "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0432\u044B\u0434\u0430\u0442\u044C \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430 \u043D\u0430 Minecraft-\u0441\u0435\u0440\u0432\u0435\u0440\u0435");
+      if (player) {
+        if (targetReq.type === "withdraw") {
+          player.balance += targetReq.amount;
+          pushHistory(player, {
+            type: "withdraw",
+            title: "\u0412\u044B\u0432\u043E\u0434 \u043E\u0442\u043A\u043B\u043E\u043D\u0451\u043D \u2014 \u0432\u043E\u0437\u0432\u0440\u0430\u0442",
+            detail: targetReq.adminComment,
+            balanceDelta: targetReq.amount
+          });
+        } else {
+          pushHistory(player, {
+            type: "deposit",
+            title: "\u041E\u0448\u0438\u0431\u043A\u0430 \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F",
+            detail: targetReq.adminComment,
+            balanceDelta: 0
+          });
+        }
+      }
+    }
+    saveDb(db);
+    res.json({ ok: true, status: targetReq.status });
   });
   app.post("/api/admin/setup", (req, res) => {
     if (isAdminConfigured()) {
@@ -1230,12 +1385,48 @@ async function startServer() {
     saveDb(db);
     res.json({ ok: true });
   });
+  const getPluginStatus = () => {
+    const envKey = (process.env.PLUGIN_API_KEY || "").trim();
+    const lastSeenAt = db.pluginLastSeenAt ?? null;
+    const online = lastSeenAt !== null && Date.now() - lastSeenAt <= PLUGIN_ONLINE_WINDOW_MS;
+    return {
+      configured: isPluginKeyConfigured(),
+      usesEnv: envKey.length > 0,
+      online,
+      lastSeenAt,
+      serverName: db.pluginServerName ?? null
+    };
+  };
   app.get("/api/admin/overview", requireAdmin, (_req, res) => {
     res.json({
       players: db.players.map(sanitizePlayer),
       requests: db.requests,
-      cases: db.cases
+      cases: db.cases,
+      plugin: getPluginStatus()
     });
+  });
+  app.post("/api/admin/plugin/generate-key", requireAdmin, (_req, res) => {
+    if ((process.env.PLUGIN_API_KEY || "").trim().length > 0) {
+      res.status(400).json({
+        error: "\u041A\u043B\u044E\u0447 \u043F\u043B\u0430\u0433\u0438\u043D\u0430 \u0437\u0430\u0434\u0430\u0451\u0442\u0441\u044F \u0447\u0435\u0440\u0435\u0437 \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u0443\u044E \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u044F PLUGIN_API_KEY \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435"
+      });
+      return;
+    }
+    const rawKey = `hc_${crypto.randomBytes(24).toString("hex")}`;
+    db.pluginKeyHash = hashToken(rawKey);
+    saveDb(db);
+    res.json({ ok: true, apiKey: rawKey, plugin: getPluginStatus() });
+  });
+  app.post("/api/admin/plugin/revoke-key", requireAdmin, (_req, res) => {
+    if ((process.env.PLUGIN_API_KEY || "").trim().length > 0) {
+      res.status(400).json({
+        error: "\u041A\u043B\u044E\u0447 \u043F\u043B\u0430\u0433\u0438\u043D\u0430 \u0437\u0430\u0434\u0430\u0451\u0442\u0441\u044F \u0447\u0435\u0440\u0435\u0437 \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u0443\u044E \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u044F PLUGIN_API_KEY \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435"
+      });
+      return;
+    }
+    db.pluginKeyHash = void 0;
+    saveDb(db);
+    res.json({ ok: true, plugin: getPluginStatus() });
   });
   app.post("/api/admin/requests/:id/resolve", requireAdmin, (req, res) => {
     const reqId = safeStr(req.params.id, 80);
@@ -1250,6 +1441,8 @@ async function startServer() {
     if (action === "approve") {
       targetReq.status = "approved";
       targetReq.adminComment = adminComment || void 0;
+      targetReq.resolvedBy = "admin";
+      targetReq.claimedAt = void 0;
       targetReq.resolvedAt = Date.now();
       if (player) {
         if (targetReq.type === "deposit") {
@@ -1272,6 +1465,8 @@ async function startServer() {
     } else {
       targetReq.status = "rejected";
       targetReq.adminComment = adminComment || void 0;
+      targetReq.resolvedBy = "admin";
+      targetReq.claimedAt = void 0;
       targetReq.resolvedAt = Date.now();
       if (player) {
         if (targetReq.type === "withdraw") {
