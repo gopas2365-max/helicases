@@ -6,6 +6,9 @@
   "scripts": {
     "start": "NODE_ENV=production node server.js"
   },
+  "engines": {
+    "node": "18.x"
+  },
   "dependencies": {
     "dotenv": "^17.2.3",
     "express": "^4.21.2"
