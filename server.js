@@ -886,10 +886,10 @@ async function startServer() {
       res.status(429).json({ error: "\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u043D\u043E\u0433\u043E \u043F\u043E\u043F\u044B\u0442\u043E\u043A. \u041F\u043E\u0434\u043E\u0436\u0434\u0438\u0442\u0435 \u043F\u0430\u0440\u0443 \u043C\u0438\u043D\u0443\u0442." });
       return;
     }
-    const nickname = safeStr(req.body?.nickname, 24);
+    const nickname = safeStr(req.body?.nickname, 20);
     const password = typeof req.body?.password === "string" ? req.body.password : "";
-    if (nickname.length < 2) {
-      res.status(400).json({ error: "\u041D\u0438\u043A \u0434\u043E\u043B\u0436\u0435\u043D \u0431\u044B\u0442\u044C \u043D\u0435 \u043A\u043E\u0440\u043E\u0447\u0435 2 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432" });
+    if (!MC_NICKNAME_RE.test(nickname)) {
+      res.status(400).json({ error: "\u041D\u0438\u043A \u0434\u043E\u043B\u0436\u0435\u043D \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u0442\u044C 2\u201320 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432: \u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0430, \u0446\u0438\u0444\u0440\u044B \u0438\u043B\u0438 _ (\u043A\u0430\u043A \u0432 Minecraft)" });
       return;
     }
     if (password.length < 4 || password.length > 128) {
@@ -1187,12 +1187,14 @@ async function startServer() {
   app.post("/api/me/requests", requirePlayer, (req, res) => {
     const player = req.player;
     const type = req.body?.type === "withdraw" ? "withdraw" : "deposit";
-    const nickname = safeStr(req.body?.nickname, 20) || player.nickname;
+    const nickname = player.nickname;
     const amountRaw = Number(req.body?.amount);
     const amount = Number.isFinite(amountRaw) ? Math.round(amountRaw) : 0;
     const comment = safeStr(req.body?.comment, 300);
     if (!MC_NICKNAME_RE.test(nickname)) {
-      res.status(400).json({ error: "\u041D\u0438\u043A \u0432 Minecraft \u0434\u043E\u043B\u0436\u0435\u043D \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u0442\u044C 2\u201320 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432 (\u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0430, \u0446\u0438\u0444\u0440\u044B \u0438\u043B\u0438 _)" });
+      res.status(400).json({
+        error: "\u041D\u0438\u043A \u0432\u0430\u0448\u0435\u0433\u043E \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430 \u0434\u043E\u043B\u0436\u0435\u043D \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u0442\u044C 2\u201320 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432 (\u043B\u0430\u0442\u0438\u043D\u0438\u0446\u0430, \u0446\u0438\u0444\u0440\u044B \u0438\u043B\u0438 _)"
+      });
       return;
     }
     if (amount <= 0 || amount > 1e9) {
@@ -1241,15 +1243,19 @@ async function startServer() {
       if (tasks.length >= limit) break;
       if (r.status !== "pending") continue;
       if (r.claimedAt && now - r.claimedAt < PLUGIN_CLAIM_LEASE_MS) continue;
-      if (!MC_NICKNAME_RE.test(r.nickname) || !Number.isInteger(r.amount) || r.amount <= 0) {
+      const owner = db.players.find((p) => p.id === r.playerId);
+      if (!owner) continue;
+      const targetNick = owner.nickname;
+      if (!MC_NICKNAME_RE.test(targetNick) || !Number.isInteger(r.amount) || r.amount <= 0) {
         continue;
       }
+      r.nickname = targetNick;
       r.claimedAt = now;
       dirty = true;
       tasks.push({
         id: r.id,
         type: r.type,
-        nickname: r.nickname,
+        nickname: targetNick,
         amount: r.amount,
         createdAt: r.createdAt
       });
